@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Colors */
+  --bg-dark: #050608;
+  --bg-card: rgba(13, 14, 18, 0.7);
+  --bg-nav: rgba(5, 6, 8, 0.8);
+  --accent-red: #ff1e27;
+  --accent-red-glow: rgba(255, 30, 39, 0.5);
+  --accent-volt: #d4ff00;
+  --accent-volt-glow: rgba(212, 255, 0, 0.5);
+  --accent-cyan: #00f0ff;
+  --accent-cyan-glow: rgba(0, 240, 255, 0.5);
+  --accent-purple: #bd00ff;
+  --accent-purple-glow: rgba(189, 0, 255, 0.5);
+  --text-primary: #ffffff;
+  --text-secondary: #9ea3ae;
+
+  /* Fonts */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+
+  /* Transition durations */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Custom Cursors removed to keep native cursor visible for accurate pointing */
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1c23;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red-glow);
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(13, 14, 18, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.glass-panel-glow-red {
+  background: rgba(13, 14, 18, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 30, 39, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(255, 30, 39, 0.05);
+}
+
+.glass-panel-glow-volt {
+  background: rgba(13, 14, 18, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 255, 0, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(212, 255, 0, 0.05);
+}
+
+.glass-panel-glow-cyan {
+  background: rgba(13, 14, 18, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.05);
+}
+
+/* Neon Text Glows */
+.text-glow-red {
+  text-shadow: 0 0 10px var(--accent-red-glow), 0 0 20px rgba(255, 30, 39, 0.2);
+}
+
+.text-glow-volt {
+  text-shadow: 0 0 10px var(--accent-volt-glow), 0 0 20px rgba(212, 255, 0, 0.2);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px var(--accent-cyan-glow), 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+/* Animations */
+@keyframes shiny {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shiny-text {
+  background: linear-gradient(120deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.8) 50%,
+      rgba(255, 255, 255, 0) 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shiny 4s infinite linear;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-container {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+}
+
+.marquee-content {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+  will-change: transform;
+}
+
+.marquee-content.reverse {
+  animation-direction: reverse;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+/* Speed Trails */
+.speed-trail {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 30, 39, 0), var(--accent-red), rgba(255, 30, 39, 0));
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Utility layout styles */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  pointer-events: none;
+}
+
+.radial-mask {
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+
+/* Racing line dashboard animation */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.racing-line-anim {
+  stroke-dasharray: 15, 10;
+  animation: dash 30s linear infinite;
+}
+
+/* Hide native video controls but maintain layout */
+video.no-controls::-webkit-media-controls {
+  display: none !important;
+}
+
+/* Custom classes for the site */
+.hero-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(5, 6, 8, 0.2) 0%, rgba(5, 6, 8, 0.8) 80%, var(--bg-dark) 100%);
+  pointer-events: none;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* Media Queries for responsive design */
+@media (max-width: 1024px) {
+  .grid-layout {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-layout {
+    display: flex;
+    flex-direction: column;
+  }
+}
